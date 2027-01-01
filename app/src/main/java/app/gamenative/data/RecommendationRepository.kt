@@ -336,6 +336,11 @@ object RecommendationRepository {
      */
     suspend fun getHero(context: Context): HeroResponse =
         withContext(Dispatchers.IO) {
+            // wgame: recommendations are off, so never ask the server for campaigns or sponsor cards.
+            if (!PrefManager.showRecommendations) {
+                BootAdRepository.store(emptyList())
+                return@withContext HeroResponse()
+            }
             val fetched = if (MOCK_HERO_RESPONSE) parseHero(MOCK_HERO_JSON) else fetchRemote()
             if (fetched != null) {
                 val featured = fetched.featured?.takeIf { it.flavors.targetsThisBuild() }

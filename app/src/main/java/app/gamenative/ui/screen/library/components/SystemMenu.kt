@@ -328,7 +328,7 @@ fun SystemMenu(
     val listScroll = rememberScrollState()
     val cardIntoView = remember { BringIntoViewRequester() }
 
-    val showMembershipRow = Membership.isMember() || Membership.tierKnown()
+    val showMembershipRow = Membership.isMember() // wgame: no plan offer for non-members
 
     LaunchedEffect(isOpen) {
         if (isOpen && PrefManager.gameNativeSignedIn.value) AccountApi.fetchAccount()

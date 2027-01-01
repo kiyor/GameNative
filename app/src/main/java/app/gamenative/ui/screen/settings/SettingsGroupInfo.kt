@@ -1,8 +1,5 @@
 package app.gamenative.ui.screen.settings
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Star
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -12,9 +9,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import app.gamenative.Constants
-import app.gamenative.PrefManager
 import app.gamenative.R
-import app.gamenative.billing.Membership
 import app.gamenative.ui.component.dialog.LibrariesDialog
 import app.gamenative.ui.component.dialog.SupportersDialog
 import app.gamenative.ui.theme.settingsTileColors
@@ -27,7 +22,6 @@ import app.gamenative.ui.component.settings.SettingsSwitch
 fun SettingsGroupInfo() {
     SettingsGroup() {
         val uriHandler = LocalUriHandler.current
-        var askForTip by rememberSaveable { mutableStateOf(!PrefManager.tipped) }
         var showLibrariesDialog by rememberSaveable { mutableStateOf(false) }
         var showSupporters by rememberSaveable { mutableStateOf(false) }
 
@@ -36,27 +30,6 @@ fun SettingsGroupInfo() {
             onDismissRequest = { showLibrariesDialog = false },
         )
         SupportersDialog(visible = showSupporters, onDismiss = { showSupporters = false })
-
-        if (!Membership.isMember()) {
-            SettingsMenuLink(
-                colors = settingsTileColors(),
-                title = { Text(stringResource(R.string.settings_info_send_tip_title)) },
-                subtitle = { Text(text = stringResource(R.string.settings_info_send_tip_subtitle)) },
-                icon = { Icon(imageVector = Icons.Filled.Star, contentDescription = null) },
-                onClick = { Membership.plansRequested.value = true },
-            )
-        }
-
-        SettingsSwitch(
-            colors = settingsTileColorsAlt(),
-            state = askForTip,
-            title = { Text(stringResource(R.string.settings_info_ask_tip_title)) },
-            subtitle = { Text(text = stringResource(R.string.settings_info_ask_tip_subtitle)) },
-            onCheckedChange = {
-                askForTip = it
-                PrefManager.tipped = !askForTip
-            },
-        )
 
         SettingsMenuLink(
             colors = settingsTileColors(),

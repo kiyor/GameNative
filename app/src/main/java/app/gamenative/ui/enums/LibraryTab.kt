@@ -125,9 +125,10 @@ enum class LibraryTab(
         /**
          * Tabs shown in the UI. Custom (LOCAL) games work on all flavors: legacy maps folders
          * in place via all-files access, modern imports them into app-owned storage.
+         * wgame: the Recommended tab is never shown.
          */
         val visibleEntries: List<LibraryTab>
-            get() = entries.toList()
+            get() = entries.filter { it != RECOMMENDED }
 
         fun normalizeVisibleTabs(
             serialized: String,

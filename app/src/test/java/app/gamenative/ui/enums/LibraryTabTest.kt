@@ -116,6 +116,12 @@ class LibraryTabTest {
     }
 
     @Test
+    fun visibleEntries_neverContainsRecommended() {
+        assertEquals(LibraryTab.entries - LibraryTab.RECOMMENDED, LibraryTab.visibleEntries)
+        assertEquals(LibraryTab.visibleEntries, LibraryTab.normalizeVisibleTabs("v2:RECOMMENDED,STEAM,GOG,EPIC,AMAZON,EA,UBISOFT"))
+    }
+
+    @Test
     fun traversalUsesOnlyEffectiveVisibleTabs() {
         val visible = listOf(LibraryTab.ALL, LibraryTab.GOG)
 
