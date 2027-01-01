@@ -222,12 +222,22 @@ public abstract class TarCompressorUtils {
                 }
                 else {
                     if (entry.isSymbolicLink()) {
-                        FileUtils.symlink(entry.getLinkName(), file.getAbsolutePath());
+                        FileUtils.symlink(PackageRebase.rewrite(entry.getLinkName()), file.getAbsolutePath());
                     }
                     else {
                         if (file.exists() && !file.isDirectory()) file.delete();
                         try (BufferedOutputStream outStream = new BufferedOutputStream(new FileOutputStream(file), StreamUtils.BUFFER_SIZE)) {
-                            if (!StreamUtils.copy(tar, outStream)) return false;
+                            if (PackageRebase.ENABLED && entry.getSize() <= PackageRebase.MAX_SIZE) {
+                                byte[] data = new byte[(int)entry.getSize()];
+                                int length = 0;
+                                int read;
+                                while (length < data.length && (read = tar.read(data, length, data.length - length)) != -1) length += read;
+                                if (length != data.length) return false;
+                                int count = PackageRebase.rewrite(data, length);
+                                if (count > 0) Log.i("PackageRebase", entryName + ": " + count);
+                                outStream.write(data, 0, length);
+                            }
+                            else if (!StreamUtils.copy(tar, outStream)) return false;
                         }
                     }
                 }

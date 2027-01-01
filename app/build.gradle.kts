@@ -65,7 +65,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "app.gamenative"
+        applicationId = "me.kiyor.wgame"
 
         minSdk = 26
 
@@ -173,7 +173,7 @@ android {
             isDebuggable = true
             isMinifyEnabled = false
             isShrinkResources = false
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName(if (keystoreProperties != null) "pluvia" else "debug")
         }
         release {
             isMinifyEnabled = true
