@@ -9,6 +9,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import app.gamenative.Constants
+import app.gamenative.PrefManager
 import app.gamenative.R
 import app.gamenative.ui.component.dialog.LibrariesDialog
 import app.gamenative.ui.component.dialog.SupportersDialog
