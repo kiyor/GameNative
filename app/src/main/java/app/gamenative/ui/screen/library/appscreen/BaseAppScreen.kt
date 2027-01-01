@@ -567,6 +567,7 @@ abstract class BaseAppScreen {
         libraryItem: LibraryItem,
         onAiDebugRun: () -> Unit,
     ): AppMenuOption? {
+        if (PrefManager.hideAiFeatures) return null // wgame
         return AppMenuOption(
             AppOptionMenuType.AiDebugRun,
             onClick = { onAiDebugRun() },
@@ -720,6 +721,7 @@ abstract class BaseAppScreen {
         context: Context,
         libraryItem: LibraryItem,
     ): AppMenuOption? {
+        if (PrefManager.hideAiFeatures) return null // wgame
         // optimize tunes the wine container from wine session samples; html5 runs never produce any.
         val isHtml5 = Html5Routing.rememberIsHtml5App(context, libraryItem.appId)
         if (isHtml5) return null

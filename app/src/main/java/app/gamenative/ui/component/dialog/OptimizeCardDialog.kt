@@ -51,6 +51,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import app.gamenative.PrefManager
 import app.gamenative.R
 import app.gamenative.billing.Membership
 import app.gamenative.optimize.Entitlement
@@ -81,6 +82,7 @@ fun OptimizeCardHost(gameRunning: Boolean, blocked: Boolean) {
     val request by OptimizeController.cardRequest.collectAsState()
     val current = request ?: return
     if (gameRunning || blocked) return
+    if (PrefManager.hideAiFeatures) return // wgame
     OptimizeCardDialog(current)
 }
 
